@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Connecting…</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<p id="msg">Connecting to QuickBooks… You can close this tab once the local app confirms.</p>
+<script>
+  // Forwards Intuit's OAuth response (code, state, realmId or error) to the
+  // local auth listener on this computer. Nothing is sent to or stored by this site.
+  (function () {
+    var q = window.location.search;
+    if (!q) { document.getElementById("msg").textContent = "No sign-in data received."; return; }
+    window.location.replace("http://localhost:8000/callback" + q);
+  })();
+</script>
+</body></html>
